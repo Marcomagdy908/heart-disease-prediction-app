@@ -3,9 +3,11 @@ import pandas as pd
 import joblib
 import numpy as np
 import matplotlib.pyplot as plt
+from sklearn.preprocessing import StandardScaler
 
-model = joblib.load('final_model.pkl')
 
+model = joblib.load('models/final_model.pkl')
+scaler = joblib.load('models/scaler.pkl')
 
 st.title('Heart Disease Prediction')
 st.write("This app uses a machine learning model to predict the likelihood of a patient having heart disease based on their medical data. Please enter the patient's information in the sidebar.")
@@ -58,11 +60,19 @@ st.subheader('Patient Input Parameters')
 st.write(df)
 
 if st.button('Predict'):
+    model_feature_order = [
+        'thalach', 'ca', 'cp_4', 'oldpeak', 'thal_7.0', 
+        'age', 'chol', 'exang', 'trestbps', 'slope_2'
+    ]
+
+    numerical_cols = ['age', 'trestbps', 'chol', 'thalach', 'oldpeak', 'ca']
+    df[numerical_cols] = scaler.transform(df[numerical_cols])
     prediction = model.predict(df)
-    prediction = model.predict(df)
+
     prediction_proba = model.predict_proba(df)
 
     st.subheader('Prediction Result')
+    
     if prediction[0] == 1:
         st.error('The model predicts this patient **IS LIKELY** to have heart disease.')
         st.write(f"**Confidence:** {prediction_proba[0][1]*100:.2f}%")
