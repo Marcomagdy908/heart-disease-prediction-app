@@ -1,0 +1,29 @@
+ Heart Disease Prediction Model Evaluation Metrics
+
+ Initial Model Comparison (AUC Scores)
+
+This data is from the ROC Curve comparison of the four baseline models.
+
+- Support Vector Machine (SVM): 0.95
+- Random Forest: 0.93
+- Logistic Regression: 0.92
+- Decision Tree: 0.75
+
+The SVM was selected as the best baseline model for hyperparameter tuning due to its highest AUC score.
+
+---
+
+Final Tuned SVM Performance (Test Set) 
+
+This is the performance of the best model after hyperparameter tuning with GridSearchCV.
+
+**Classification Report:**
+
+              precision    recall  f1-score   support
+
+           0       0.79      0.90      0.84        29
+           1       0.89      0.78      0.83        32
+
+    accuracy                           0.84        61
+   macro avg       0.84      0.84      0.84        61
+weighted avg       0.84      0.84      0.84        61
